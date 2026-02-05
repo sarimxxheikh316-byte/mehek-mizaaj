@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mehek & Mizaaj - Luxury Fragrances</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #050505;
+            color: #e5e5e5;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal Transitions */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.3s ease-out;
+        }
+
+        .modal-exit {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .modal-exit-active {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.2s ease-in;
+        }
+
+        .hidden-page {
+            display: none;
+        }
+
+        .text-gold {
+            color: #d4af37;
+        }
+
+        .border-gold {
+            border-color: #d4af37;
+        }
+
+        .bg-gold {
+            background-color: #d4af37;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="router('home')">
+                    <i class="fas fa-pump-soap text-gold text-2xl mr-3"></i>
+                    <span class="text-2xl serif font-bold text-white tracking-wider">MEHEK <span
+                            class="text-gold">&</span> MIZAAJ</span>
+                </div>
+
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" onclick="router('home')"
+                            class="text-gray-300 hover:text-gold px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#" onclick="router('shop')"
+                            class="text-gray-300 hover:text-gold px-3 py-2 text-sm font-medium">Shop</a>
+                        <a href="#" onclick="router('about')"
+                            class="text-gray-300 hover:text-gold px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#" onclick="router('contact')"
+                            class="text-gray-300 hover:text-gold px-3 py-2 text-sm font-medium">Contact</a>
+
+                        <!-- Cart -->
+                        <button onclick="toggleCart()" class="relative text-gray-300 hover:text-white">
+                            <i class="fas fa-shopping-bag text-xl"></i>
+                            <span id="cartCount"
+                                class="absolute -top-1 -right-1 bg-gold text-black text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </button>
+
+                        <!-- Auth Button -->
+                        <button id="authBtn" onclick="handleAuthClick()"
+                            class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700 transition">Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA (SPA Router) -->
+    <main id="app" class="flex-grow">
+
+        <!-- 1. HOME PAGE -->
+        <section id="home-page" class="fade-in">
+            <!-- Hero -->
+            <div class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1000"
+                        class="w-full h-full object-cover opacity-40" alt="Background">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/80"></div>
+                </div>
+                <div class="relative z-10 text-center px-4 max-w-4xl">
+                    <p class="text-gold tracking-[0.3em] text-sm mb-4 uppercase">The Essence of Luxury</p>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Discover Your <br><span
+                            class="text-gold">Signature Scent</span></h1>
+                    <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">Experience the harmony of nature and premium
+                        craftsmanship with our exclusive collection.</p>
+                    <button onclick="router('shop')"
+                        class="bg-gold text-black px-8 py-3 text-lg font-bold hover:bg-white transition transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.4)]">Explore
+                        Collection</button>
+                </div>
+            </div>
+
+            <!-- Featured Products (Preview) -->
+            <div class="max-w-7xl mx-auto px-4 py-20">
+                <h2 class="text-3xl text-center mb-12 serif">Trending Fragrances</h2>
+                <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Injected via JS -->
+                </div>
+                <div class="text-center mt-12">
+                    <button onclick="router('shop')"
+                        class="border border-gold text-gold px-8 py-2 hover:bg-gold hover:text-black transition">View
+                        All Products</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SHOP PAGE -->
+        <section id="shop-page" class="hidden-page fade-in py-12 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                    <h1 class="text-4xl serif text-gold">Our Collections</h1>
+                    <div class="flex gap-4 mt-4 md:mt-0">
+                        <button onclick="filterProducts('all')" class="text-gray-300 hover:text-white">All</button>
+                        <button onclick="filterProducts('men')" class="text-gray-300 hover:text-white">Men</button>
+                        <button onclick="filterProducts('women')" class="text-gray-300 hover:text-white">Women</button>
+                    </div>
+                </div>
+                <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Products Injected Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT PAGE -->
+        <section id="about-page" class="hidden-page fade-in py-12 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?q=80&w=1000"
+                            class="rounded-lg shadow-2xl border border-gray-800" alt="About Us">
+                    </div>
+                    <div>
+                        <h2 class="text-4xl serif text-gold mb-6">Our Story</h2>
+                        <p class="text-gray-300 mb-4 leading-relaxed">
+                            Mehek & Mizaaj was born from a passion for the art of perfumery. We believe that a scent is
+                            not just a smell, but a memory, an emotion, and a statement of identity.
+                        </p>
+                        <p class="text-gray-300 mb-4 leading-relaxed">
+                            We source the finest oils from the lavender fields of Provence, jasmine gardens of
+                            Grasse, and the oud forests of the East. Every bottle is hand-crafted to ensure the highest
+                            quality.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 mt-8">
+                            <div class="bg-gray-900 p-4 border border-gray-800 rounded">
+                                <h3 class="text-2xl font-bold text-white">5+</h3>
+                                <p class="text-gray-500 text-sm">Years of Excellence</p>
+                            </div>
+                            <div class="bg-gray-900 p-4 border border-gray-800 rounded">
+                                <h3 class="text-2xl font-bold text-white">100%</h3>
+                                <p class="text-gray-500 text-sm">Organic Ingredients</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CONTACT PAGE -->
+        <section id="contact-page" class="hidden-page fade-in py-12 px-4">
+            <div class="max-w-4xl mx-auto bg-gray-900 border border-gray-800 rounded-xl p-8 md:p-12">
+                <h2 class="text-3xl text-center serif text-gold mb-8">Get In Touch</h2>
+                <!-- UPDATED FORM WITH ID -->
+                <form id="contact-form" onsubmit="submitContact(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Name</label>
+                            <input type="text" id="contact-name" required
+                                class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:border-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Email</label>
+                            <input type="email" id="contact-email" required
+                                class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:border-gold outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Message</label>
+                        <textarea id="contact-message" rows="4" required
+                            class="w-full bg-black border border-gray-700 rounded p-3 text-white focus:border-gold outline-none"></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-gold text-black font-bold py-3 rounded hover:bg-white transition">Send
+                        Message</button>
+                </form>
+                <div class="mt-12 text-center text-gray-500">
+                    <p><i class="fas fa-map-marker-alt mr-2"></i> 123 Luxury Avenue, Fragrance City</p>
+                    <p class="mt-2"><i class="fas fa-envelope mr-2"></i> support@mehek.com</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ADMIN DASHBOARD (Hidden) -->
+        <section id="admin-page" class="hidden-page fade-in py-12 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-3xl serif text-white">Admin Dashboard</h1>
+                    <button onclick="logout()" class="text-red-500 hover:text-red-400"><i
+                            class="fas fa-sign-out-alt mr-2"></i>Logout</button>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-gray-900 p-6 rounded border border-gray-800">
+                        <h3 class="text-gray-400 text-sm uppercase">Total Orders</h3>
+                        <p class="text-3xl font-bold text-gold" id="admin-total-orders">0</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded border border-gray-800">
+                        <h3 class="text-gray-400 text-sm uppercase">Revenue</h3>
+                        <p class="text-3xl font-bold text-green-500" id="admin-revenue">$0.00</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded border border-gray-800">
+                        <h3 class="text-gray-400 text-sm uppercase">Pending</h3>
+                        <p class="text-3xl font-bold text-orange-500" id="admin-pending">0</p>
+                    </div>
+                </div>
+
+                <!-- TABS (NEW) -->
+                <div class="flex gap-4 mb-6">
+                    <button onclick="switchAdminTab('orders')" id="btn-tab-orders"
+                        class="bg-gold text-black px-4 py-2 font-bold text-sm rounded">Orders</button>
+                    <button onclick="switchAdminTab('messages')" id="btn-tab-messages"
+                        class="bg-gray-800 text-gray-400 hover:text-white px-4 py-2 font-bold text-sm rounded">Messages</button>
+                </div>
+
+                <!-- ORDERS TABLE -->
+                <div id="admin-orders-container" class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+                    <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+                        <h3 class="text-xl font-bold">Recent Orders</h3>
+                        <button onclick="loadAdminOrders()" class="text-sm text-gold hover:underline"><i
+                                class="fas fa-sync-alt"></i> Refresh</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-black text-gray-400 uppercase">
+                                <tr>
+                                    <th class="p-4">Order ID</th>
+                                    <th class="p-4">Customer</th>
+                                    <th class="p-4">Total</th>
+                                    <th class="p-4">Payment</th>
+                                    <th class="p-4">Status</th>
+                                    <th class="p-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-table" class="divide-y divide-gray-800">
+                                <!-- Orders injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- MESSAGES TABLE (NEW) -->
+                <div id="admin-messages-container"
+                    class="hidden bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+                    <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+                        <h3 class="text-xl font-bold">Customer Messages</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-black text-gray-400 uppercase">
+                                <tr>
+                                    <th class="p-4">Date</th>
+                                    <th class="p-4">Name</th>
+                                    <th class="p-4">Email</th>
+                                    <th class="p-4">Message</th>
+                                    <th class="p-4">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-messages-table" class="divide-y divide-gray-800">
+                                <!-- Messages injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-gray-900 mt-20 py-12">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+            <div>
+                <span class="text-xl serif font-bold text-white tracking-wider">MEHEK <span class="text-gold">&</span>
+                    MIZAAJ</span>
+                <p class="text-gray-500 mt-4 text-sm">Redefining luxury fragrances with passion and precision.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Shop</h4>
+                <ul class="text-gray-500 text-sm space-y-2">
+                    <li><a href="#" onclick="router('shop')" class="hover:text-gold">All Products</a></li>
+                    <li><a href="#" onclick="router('shop')" class="hover:text-gold">Best Sellers</a></li>
+                    <li><a href="#" onclick="router('shop')" class="hover:text-gold">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Help</h4>
+                <ul class="text-gray-500 text-sm space-y-2">
+                    <li><a href="#" onclick="showModal('terms-modal')" class="hover:text-gold">Terms & Conditions</a>
+                    </li>
+                    <li><a href="#" onclick="showModal('privacy-modal')" class="hover:text-gold">Privacy Policy</a></li>
+                    <li><a href="#" onclick="router('contact')" class="hover:text-gold">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Newsletter</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Your email"
+                        class="bg-gray-900 border border-gray-800 text-white px-3 py-2 w-full text-sm focus:outline-none">
+                    <button class="bg-gold text-black px-4 py-2 font-bold text-sm">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-xs mt-12 border-t border-gray-900 pt-8">
+            &copy; 2025 Mehek & Mizaaj. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+
+    <!-- Cart Modal -->
+    <div id="cart-modal"
+        class="fixed inset-0 z-50 hidden flex justify-end bg-black/80 backdrop-blur-sm transition-opacity">
+        <div class="w-full max-w-md bg-[#0a0a0a] h-full border-l border-gray-800 flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-gray-800 flex justify-between items-center">
+                <h2 class="text-xl font-bold">Your Bag</h2>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-white"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Items -->
+            </div>
+            <div class="p-6 border-t border-gray-800 bg-gray-900">
+                <div class="flex justify-between text-lg font-bold mb-4">
+                    <span>Total</span>
+                    <span id="cart-total" class="text-gold">$0.00</span>
+                </div>
+                <button onclick="openCheckout()"
+                    class="w-full bg-gold text-black font-bold py-3 rounded hover:bg-white transition">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 backdrop-blur-md">
+        <div class="bg-gray-900 border border-gray-800 w-full max-w-2xl p-8 rounded-xl relative">
+            <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400"><i
+                    class="fas fa-times"></i></button>
+            <h2 class="text-2xl serif text-gold mb-6">Secure Checkout</h2>
+            <form id="checkout-form" onsubmit="submitOrder(event)">
+                <div class="mb-4">
+                    <label class="block text-gold text-xs uppercase tracking-widest mb-2">Full Name</label>
+                    <input type="text" id="checkout-name" required
+                        class="w-full bg-black border border-gray-700 p-3 rounded text-white focus:border-gold outline-none">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gold text-xs uppercase tracking-widest mb-2">Shipping Address</label>
+                    <textarea id="checkout-address" required rows="3"
+                        class="w-full bg-black border border-gray-700 p-3 rounded text-white focus:border-gold outline-none"></textarea>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gold text-xs uppercase tracking-widest mb-2">Phone</label>
+                        <input type="tel" id="checkout-phone" required
+                            class="w-full bg-black border border-gray-700 p-3 rounded text-white focus:border-gold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gold text-xs uppercase tracking-widest mb-2">Payment</label>
+                        <select id="checkout-payment"
+                            class="w-full bg-black border border-gray-700 p-3 rounded text-white">
+                            <option>Cash on Delivery</option>
+                            <option>Credit Card</option>
+                            <option>Bank Transfer</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gold text-xs uppercase tracking-widest mb-2">Message (Optional)</label>
+                    <textarea id="checkout-message" rows="2"
+                        class="w-full bg-black border border-gray-700 p-3 rounded text-white focus:border-gold outline-none"
+                        placeholder="Any specific instructions?"></textarea>
+                </div>
+                <button type="submit"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white font-bold px-12 py-3 uppercase tracking-widest transition duration-300 shadow-[0_0_20px_rgba(22,163,74,0.3)]">Confirm
+                    Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGIN / REGISTER MODAL (Updated) -->
+    <div id="login-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 backdrop-blur-md">
+        <div class="bg-dark-900 border border-gray-800 w-full max-w-sm p-8 rounded-xl relative">
+            <button onclick="closeModal('login-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i
+                    class="fas fa-times"></i></button>
+
+            <!-- Header -->
+            <h2 id="auth-title" class="text-2xl font-serif text-white text-center mb-6">Welcome Back</h2>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="submitLogin(event)" class="space-y-4">
+                <div>
+                    <input type="email" id="login-email" placeholder="Email" required
+                        class="w-full bg-black border border-gray-700 p-3 text-white focus:border-gold outline-none transition-colors">
+                </div>
+                <div>
+                    <input type="password" id="login-password" placeholder="Password" required
+                        class="w-full bg-black border border-gray-700 p-3 text-white focus:border-gold outline-none transition-colors">
+                </div>
+                <button type="submit"
+                    class="w-full bg-gold text-black font-bold py-3 uppercase tracking-widest hover:bg-white transition duration-300">Sign
+                    In</button>
+            </form>
+
+            <!-- Register Form (Hidden by default) -->
+            <form id="register-form" onsubmit="submitRegister(event)" class="space-y-4 hidden">
+                <div>
+                    <input type="email" id="reg-email" placeholder="Email Address" required
+                        class="w-full bg-black border border-gray-700 p-3 text-white focus:border-gold outline-none transition-colors">
+                </div>
+                <div>
+                    <input type="password" id="reg-password" placeholder="Create Password" required
+                        class="w-full bg-black border border-gray-700 p-3 text-white focus:border-gold outline-none transition-colors">
+                </div>
+                <div>
+                    <input type="password" id="reg-confirm-password" placeholder="Confirm Password" required
+                        class="w-full bg-black border border-gray-700 p-3 text-white focus:border-gold outline-none transition-colors">
+                </div>
+                <button type="submit"
+                    class="w-full bg-gold text-black font-bold py-3 uppercase tracking-widest hover:bg-white transition duration-300">Create
+                    Account</button>
+            </form>
+
+            <!-- Toggle Link -->
+            <div class="mt-6 text-center text-sm">
+                <span id="auth-switch-text" class="text-gray-400">Don't have an account?</span>
+                <button onclick="toggleAuthMode()" class="text-gold hover:text-white underline ml-1 transition-colors">
+                    <span id="auth-switch-btn">Sign Up</span>
+                </button>
+            </div>
+
+            <p class="text-center text-xs text-gray-600 mt-4">Admin: admin@mehek.com / admin</p>
+        </div>
+    </div>
+
+    <!-- Admin Order Detail Modal -->
+    <div id="order-detail-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 backdrop-blur-md">
+        <div class="bg-dark-900 border border-gray-800 w-full max-w-3xl p-8 rounded-xl relative">
+            <button onclick="document.getElementById('order-detail-modal').classList.add('hidden')"
+                class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fas fa-times"></i></button>
+            <div id="order-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="terms-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div
+            class="bg-dark-900 border border-gray-800 w-full max-w-2xl p-8 rounded-xl relative h-[80vh] overflow-y-auto">
+            <button onclick="closeModal('terms-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i
+                    class="fas fa-times"></i></button>
+            <h2 class="text-2xl font-bold text-gold mb-4">Terms & Conditions</h2>
+            <p class="text-gray-300 text-sm leading-relaxed">Welcome to Mehek & Mizaaj. By accessing our website and
+                placing orders, you agree to comply with and be bound by the following terms and conditions of use...
+            </p>
+            <p class="text-gray-300 text-sm mt-4">1. All prices are in USD.<br>2. Orders typically ship within 2-3
+                business days.<br>3. Returns are accepted within 14 days if the product is unopened.</p>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast"
+        class="fixed bottom-8 right-8 z-[60] transform translate-y-20 opacity-0 transition-all duration-500 bg-gray-800 border-l-4 border-gold text-white px-6 py-4 rounded shadow-2xl flex items-center">
+        <div id="toast-icon" class="mr-3 text-gold"></div>
+        <div>
+            <h4 id="toast-title" class="text-white font-bold text-sm uppercase tracking-wider">Notification</h4>
+            <p id="toast-msg" class="text-gray-400 text-xs"></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- STATE ---
+        let cart = [];
+        let currentUser = null;
+        let productsData = [];
+
+        // --- INIT ---
+        window.onload = () => {
+            fetchProducts();
+        };
+
+        // --- API CALLS ---
+        async function fetchProducts() {
+            try {
+                const res = await fetch('/api/products');
+                productsData = await res.json();
+                renderProducts(productsData.slice(0, 4), 'featured-products-grid');
+                renderProducts(productsData, 'shop-grid');
+            } catch (e) {
+                console.error("Error fetching products:", e);
+            }
+        }
+
+        async function submitLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    currentUser = data;
+                    updateAuthUI();
+                    closeModal('login-modal');
+                    showToast('Success', `Welcome back, ${data.role === 'admin' ? 'Admin' : 'Customer'}`);
+                    if (data.role === 'admin') router('admin');
+                } else {
+                    showToast('Error', data.message, 'error');
+                }
+            } catch (err) {
+                showToast('Error', 'Network error', 'error');
+            }
+        }
+
+        async function submitRegister(e) {
+            e.preventDefault();
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+            // Simple validation
+            if (password !== confirmPassword) {
+                return showToast('Error', 'Passwords do not match', 'error');
+            }
+
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showToast('Success', 'Account created! Please login.');
+                    toggleAuthMode(); // Switch to login
+                } else {
+                    showToast('Error', data.message, 'error');
+                }
+            } catch (err) {
+                showToast('Error', 'Network error', 'error');
+            }
+        }
+
+        async function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return showToast('Error', 'Cart is empty', 'error');
+
+            const orderData = {
+                items: cart,
+                total: cart.reduce((sum, item) => sum + item.price, 0),
+                address: document.getElementById('checkout-address').value,
+                payment: document.getElementById('checkout-payment').value,
+                message: document.getElementById('checkout-message').value
+            };
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(orderData)
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    cart = [];
+                    updateCartUI();
+                    closeCheckout();
+                    showToast('Success', `Order ${data.order_number} placed successfully!`);
+                } else {
+                    showToast('Error', 'Failed to place order', 'error');
+                }
+            } catch (err) {
+                showToast('Error', 'Server error', 'error');
+            }
+        }
+
+        async function loadAdminOrders() {
+            try {
+                const res = await fetch('/api/orders');
+                if (res.ok) {
+                    const orders = await res.json();
+                    renderAdminOrders(orders);
+                } else {
+                    showToast('Unauthorized', 'Access Denied', 'error');
+                    router('home');
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function updateOrderStatus(id, status) {
+            await fetch('/api/orders/update', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    order_id: id,
+                    status: status
+                })
+            });
+            loadAdminOrders();
+        }
+
+        // --- NEW: CONTACT FUNCTION ---
+        async function submitContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message
+                    })
+                });
+
+                if (res.ok) {
+                    document.getElementById('contact-form').reset();
+                    showToast('Success', 'Message sent successfully!');
+                } else {
+                    showToast('Error', 'Could not send message', 'error');
+                }
+            } catch (err) {
+                showToast('Error', 'Network error', 'error');
+            }
+        }
+
+        // --- UI RENDERING ---
+        function router(pageId) {
+            // Hide all pages
+            document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden-page'));
+            // Show requested page
+            document.getElementById(pageId + '-page').classList.remove('hidden-page');
+            window.scrollTo(0, 0);
+
+            if (pageId === 'admin') loadAdminOrders();
+        }
+
+        function renderProducts(products, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = products.map(p => `
+                <div class="bg-dark-900 border border-gray-800 rounded-lg overflow-hidden hover:border-gold transition duration-300 group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${p.image}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="${p.name}">
+                        <div class="absolute bottom-0 left-0 w-full bg-black/70 p-4 translate-y-full group-hover:translate-y-0 transition">
+                            <p class="text-xs text-gray-300 truncate">${p.description}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-lg font-bold text-white mb-1">${p.name}</h3>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gold font-bold">$${p.price.toFixed(2)}</span>
+                            <button onclick="addToCart('${p.name}', ${p.price}, '${p.image}')" class="text-gray-400 hover:text-white">
+                                <i class="fas fa-plus-circle text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(name, price, image) {
+            cart.push({
+                name,
+                price,
+                image
+            });
+            updateCartUI();
+            showToast('Added', `${name} added to bag`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const badge = document.getElementById('cartCount');
+
+            badge.innerText = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-500">Your bag is empty.</div>';
+                totalEl.innerText = '$0.00';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                total += item.price;
+                return `
+                <div class="flex gap-4 bg-gray-800 p-2 rounded border border-gray-700">
+                    <img src="${item.image}" class="w-20 h-20 object-cover rounded">
+                    <div class="flex-1">
+                        <h4 class="text-white font-serif text-sm">${item.name}</h4>
+                        <p class="text-gold text-sm">$${item.price}</p>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" class="text-gray-500 hover:text-red-500 px-2"><i class="fas fa-trash"></i></button>
+                </div>`;
+            }).join('');
+
+            totalEl.innerText = '$' + total.toFixed(2);
+        }
+
+        function renderAdminOrders(orders) {
+            const tbody = document.getElementById('admin-orders-table');
+            let totalRev = 0;
+            let pending = 0;
+
+            tbody.innerHTML = orders.map(o => {
+                totalRev += o.total;
+                if (o.status === 'Pending') pending++;
+
+                const itemsList = o.items.map(i => i.name).join(', ');
+                return `
+                <tr class="hover:bg-dark-900 transition border-b border-gray-800">
+                    <td class="p-4 font-mono text-gold text-xs">${o.order_number}</td>
+                    <td class="p-4">
+                        <div class="text-white text-sm font-bold">${o.customer_email || 'Guest'}</div>
+                        <div class="text-xs text-gray-500">${o.date}</div>
+                    </td>
+                    <td class="p-4">$${o.total.toFixed(2)}</td>
+                    <td class="p-4 text-sm">${o.payment}</td>
+                    <td class="p-4">
+                        <span class="px-2 py-1 text-xs font-bold rounded ${o.status === 'Pending' ? 'bg-orange-500/20 text-orange-500' : 'bg-green-500/20 text-green-500'}">${o.status}</span>
+                    </td>
+                    <td class="p-4">
+                        <button onclick="showOrderDetail('${btoa(JSON.stringify(o))}')" class="text-blue-400 hover:underline mr-2">View</button>
+                        ${o.status === 'Pending' ? `<button onclick="updateOrderStatus(${o.id}, 'Completed')" class="text-green-400 hover:underline">Complete</button>` : ''}
+                    </td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('admin-total-orders').innerText = orders.length;
+            document.getElementById('admin-revenue').innerText = '$' + totalRev.toFixed(2);
+            document.getElementById('admin-pending').innerText = pending;
+        }
+
+        function showOrderDetail(orderString) {
+            const o = JSON.parse(atob(orderString));
+            const content = document.getElementById('order-detail-content');
+            content.innerHTML = `
+                <div class="grid grid-cols-2 gap-8 mb-6">
+                    <div><span class="text-gray-500 block text-sm">Order ID</span> <span class="font-mono text-gold">${o.order_number}</span></div>
+                    <div><span class="text-gray-500 block text-sm">Date</span> <span class="text-white">${o.date}</span></div>
+                    <div><span class="text-gray-500 block text-sm">Customer</span> <span class="text-white">${o.customer_email}</span></div>
+                    <div><span class="text-gray-500 block text-sm">Payment</span> <span class="text-white">${o.payment}</span></div>
+                    <div class="col-span-2"><span class="text-gray-500 block text-sm">Address</span> <p class="text-white bg-black/50 p-2 rounded text-sm mt-1">${o.address}</p></div>
+                    <div class="col-span-2"><span class="text-gray-500 block text-sm">Message</span> <p class="text-white italic text-sm">${o.message || 'None'}</p></div>
+                </div>
+                <h3 class="font-bold text-lg mb-2 border-b border-gray-800 pb-2">Items</h3>
+                <table class="w-full text-left mb-6">
+                    ${o.items.map(i => `<tr><td class="py-2 text-white">${i.name}</td><td class="py-2 text-gold text-right">$${i.price}</td></tr>`).join('')}
+                </table>
+                <div class="text-right font-bold text-2xl mt-4 text-gold">$${o.total.toFixed(2)}</div>
+            `;
+            document.getElementById('order-detail-modal').classList.remove('hidden');
+        }
+
+        // --- NEW: ADMIN TAB SWITCH & LOAD MESSAGES ---
+        function switchAdminTab(tab) {
+            const ordersContainer = document.getElementById('admin-orders-container');
+            const messagesContainer = document.getElementById('admin-messages-container');
+            const btnOrders = document.getElementById('btn-tab-orders');
+            const btnMessages = document.getElementById('btn-tab-messages');
+
+            if (tab === 'orders') {
+                ordersContainer.classList.remove('hidden');
+                messagesContainer.classList.add('hidden');
+
+                // Style Buttons
+                btnOrders.className = "bg-gold text-black px-4 py-2 font-bold text-sm rounded";
+                btnMessages.className =
+                "bg-gray-800 text-gray-400 hover:text-white px-4 py-2 font-bold text-sm rounded";
+            } else {
+                ordersContainer.classList.add('hidden');
+                messagesContainer.classList.remove('hidden');
+
+                // Style Buttons
+                btnMessages.className = "bg-gold text-black px-4 py-2 font-bold text-sm rounded";
+                btnOrders.className = "bg-gray-800 text-gray-400 hover:text-white px-4 py-2 font-bold text-sm rounded";
+
+                loadAdminMessages();
+            }
+        }
+
+        async function loadAdminMessages() {
+            try {
+                const res = await fetch('/api/messages');
+                if (res.ok) {
+                    const messages = await res.json();
+                    renderAdminMessages(messages);
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderAdminMessages(messages) {
+            const tbody = document.getElementById('admin-messages-table');
+            if (messages.length === 0) {
+                tbody.innerHTML =
+                '<tr><td colspan="5" class="p-4 text-center text-gray-500">No messages yet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = messages.map(m => `
+                <tr class="hover:bg-gray-800 transition border-b border-gray-800">
+                    <td class="p-4 text-gray-400 text-xs">${m.date}</td>
+                    <td class="p-4 text-white font-bold">${m.name}</td>
+                    <td class="p-4 text-gold-500 text-sm">${m.email}</td>
+                    <td class="p-4 text-gray-300 max-w-xs truncate">${m.message}</td>
+                    <td class="p-4">
+                        <button onclick="alert('${m.message.replace(/'/g, "\\'")}')" class="text-blue-400 hover:underline text-xs">Read</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateAuthUI() {
+            const btn = document.getElementById('authBtn');
+            if (currentUser) {
+                btn.innerText = currentUser.role === 'admin' ? 'Dashboard' : 'Logout';
+                btn.onclick = currentUser.role === 'admin' ? () => router('admin') : () => logout();
+                btn.classList.add('bg-gold', 'text-black');
+            } else {
+                btn.innerText = 'Login';
+                btn.onclick = handleAuthClick;
+                btn.classList.remove('bg-gold', 'text-black');
+            }
+        }
+
+        function handleAuthClick() {
+            if (currentUser && currentUser.role !== 'admin') {
+                logout();
+            } else if (currentUser && currentUser.role === 'admin') {
+                router('admin');
+            } else {
+                document.getElementById('login-modal').classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            fetch('/api/logout', {
+                method: 'POST'
+            });
+            currentUser = null;
+            updateAuthUI();
+            router('home');
+            showToast('Logged Out', 'See you soon');
+        }
+
+        // --- AUTH MODE TOGGLE (Login <-> Register) ---
+        let isLoginMode = true;
+
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const title = document.getElementById('auth-title');
+            const switchText = document.getElementById('auth-switch-text');
+            const switchBtn = document.getElementById('auth-switch-btn');
+
+            if (isLoginMode) {
+                // Switch to Login
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                title.innerText = "Welcome Back";
+                switchText.innerText = "Don't have an account?";
+                switchBtn.innerText = "Sign Up";
+            } else {
+                // Switch to Register
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                title.innerText = "Join the Club";
+                switchText.innerText = "Already have an account?";
+                switchBtn.innerText = "Sign In";
+            }
+        }
+
+        // --- UTILS ---
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) return showToast('Error', 'Cart is empty', 'error');
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function showModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(title, msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+
+            icon.className = type === 'success' ? 'fas fa-check-circle text-green-500 mr-3' :
+                'fas fa-exclamation-circle text-red-500 mr-3';
+            toast.classList.remove('border-gold');
+            toast.classList.add(type === 'success' ? 'border-green-500' : 'border-red-500');
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
